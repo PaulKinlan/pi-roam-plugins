@@ -4,6 +4,35 @@ A full 3D printing shop for the Bambu Lab H2C and any other printer, in Pi: a da
 status, a library of everything in the `~/Work/modelling` workspace (models open in 3D), ideas, modelling projects you
 can scan, build, verify, edit and ask an agent to change, and a print queue.
 
+## Install this plugin only
+
+[Download print-shop.zip](https://github.com/PaulKinlan/pi-roam-plugins/releases/latest/download/print-shop.zip) and extract it to a permanent location on the Pi Roam machine. From the directory containing `print-shop/`, run:
+
+```sh
+pi-roam plugin install "$PWD/print-shop"
+```
+
+Requires Pi Roam 1.12 and Node.js 26.15.1 or newer. No `npm install` or other plugin from this repository is needed. You can also use the same commands from the repository root. Review the source before installing. [Updates and removal](https://github.com/PaulKinlan/pi-roam-plugins#update-or-remove-one-plugin).
+
+## Try it without a printer
+
+> Save an idea called Cable hook with the pitch “Holds the cable”. Set it to Exploring with impact 4. Don't build or print anything.
+
+![Cable hook idea in the Exploring stage with the impact and effort controls and design prompt](screenshots/idea.png)
+
+For a queue example, ask **“Add a 42-minute test bracket to my Print shop queue and show the queue.”** The agent can use these Code Mode calls:
+
+```js
+await tools.paul__print_shop__job__make({ name: 'Test bracket', minutes: 42 });
+return await tools.paul__print_shop__job__queue({});
+```
+
+The first call creates a persistent job. Repeat only the second call to check its status. The list is for planning; adding a job doesn't send instructions to a physical printer.
+
+## Before using hardware
+
+Start with **By hand** if you don't have the external Bambu LAN helper. The workspace, printer helper and project build scripts are not included. Keep credentials out of chats and project notes. Review build scripts before running them on the Pi machine. Verify the model dimensions, material, orientation and slicer preview before printing. If status looks stale, check the reading time and use **Refresh** rather than relying on the saved report.
+
 ## Getting started
 
 0. **The dashboard**: Home's *Print shop* tile (or the command palette → Switch app → *Print shop*) opens it — printer
@@ -80,9 +109,9 @@ same project tools (`build`, `verify`, `read-file`, `write-file`…) besides its
 
 ## Develop
 
+Run `npm ci` at the repository root, then from this plugin folder:
+
 ```sh
-npm install --ignore-scripts
-npm run format
 npm run check
 npm test
 npm run test:page

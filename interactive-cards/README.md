@@ -2,6 +2,31 @@
 
 A Pi Roam 1.12 source library for web facets, not a runtime plugin. It registers native tool results. It does not install a host, create a registry or persist a second copy of application data.
 
+## See a card in chat
+
+Install [Code dashboard](../code-dashboard/) and ask **“Create a dashboard named Repositories and refresh it once.”** Reopen that result in the transcript after a later scan A previously saved result can still show the last known projects when a subsequent scan fails. The warning explains why the list may be stale.
+
+![Dashboard result displaying a failed-scan warning and the last saved project action](screenshots/summary.png)
+
+## Example: resolve a board
+
+This example uses the dashboard's `BoardKind`, `BoardId` and `BoardResult`. `defineResult` returns a registration function; call `registerResults(self)` in the web facet. See [the complete implementation](../code-dashboard/result-card.tsx).
+
+```ts
+import { agentTool } from '@earendil-works/pi-roam/v1';
+import { cardSource, type TargetCall } from './card-contract.ts';
+import { defineResult } from './card-web.tsx';
+
+function targetOf(call: TargetCall) {
+  const source = cardSource(call, agentTool(BoardKind.name, 'make'));
+  if (typeof source?.board !== 'string' || !source.board) return;
+  return { thing: source.board as BoardId };
+}
+export const registerResults = defineResult(BoardKind, ['refresh', 'make'], targetOf, BoardResult);
+```
+
+Test direct calls, nested calls, a missing subject and a reader whose access was revoked. A stored ID locates a thing; it never grants permission. Avoid storing tokens, full tool output or private snapshots in a subject.
+
 ## Using it
 
 `./contract` exports `cardSource`, `TargetCall`, `CardTarget` and `ResultProps`. `./web` exports `defineResult`, `useCardLocation` and `ResultFrame`. Both exports ship as source. See `../code-dashboard/result-card.tsx`, `../sdlc/result-card.tsx` and `../github-inbox/result-card.tsx` for working integrations.

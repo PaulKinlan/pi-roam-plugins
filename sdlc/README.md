@@ -5,6 +5,35 @@ by default, or an org, user or list of repos), keeps every open pull request and
 multi-reviewer agent reviews for new work as it comes in. Issues get a triage that says whether they are a good fit
 and how to approach them; a good fit can be started in one press.
 
+## Install this plugin only
+
+[Download sdlc.zip](https://github.com/PaulKinlan/pi-roam-plugins/releases/latest/download/sdlc.zip) and extract it to a permanent location on the Pi Roam machine. From the directory containing `sdlc/`, run:
+
+```sh
+pi-roam plugin install "$PWD/sdlc"
+```
+
+Requires Pi Roam 1.12 and Node.js 26.15.1 or newer. No `npm install` or other plugin from this repository is needed. You can also use the same commands from the repository root. Review the source before installing. [Updates and removal](https://github.com/PaulKinlan/pi-roam-plugins#update-or-remove-one-plugin).
+
+## First run: one repository, manual reviews
+
+On the Pi machine, check `gh auth status` and configure a model for your sessions. Start with a repository you can read and a workspace whose readers may see its issue and PR content. Replace `owner/app` in these examples.
+
+> Create a pipeline named Pilot for repo:owner/app. Turn off automatic reviews, refresh once and show the backlog. Don't publish, fix or merge anything.
+
+```js
+const { pipeline } = await tools.paul__sdlc__pipeline__make({
+  name: 'Pilot', scope: 'repo:owner/app', autoReview: false, autoReviewBots: false
+});
+return await tools.paul__sdlc__pipeline__refresh({ pipeline });
+```
+
+This Code Mode example creates a new pipeline. Reuse its ID after setup. Open **All work**, choose one PR, request a review and follow it in **Queue**. Expand the completed report to read the evidence.
+
+![An expanded pull request review showing the verdict, reviewer findings and actions](screenshots/review.png)
+
+Keep automatic posting off during the pilot. Compare findings against the current commit before publishing. Publishing, changing a branch and merging are separate actions. If no report appears, check the scope, refresh error, review capacity and model availability. An existing backlog item is not new intake.
+
 ## Start with Inbox
 
 **Inbox** lists decisions, with new recurring findings in **Agent inbox**. Acknowledge or dismiss an alert, or use **Create mission** in any finding to draft a task. Creating a mission does not approve a fix. A ready mission task linked to `owner/repo#number` can explicitly queue review on the matching pipeline; acceptance requires separate evidence. **All work** also shows the backlog. On a focused item use J/K to move, Enter to open, X to select and Esc to collapse. Filter a report by severity, file, reviewer or text. Expand a title to see the evidence and suggested fix.
@@ -173,7 +202,7 @@ every repository of the `gh`-signed-in account. Change its scope in Settings or 
 - empty — the signed-in account's repositories; `@me` in a scope is replaced by the login
 
 The first Refresh records what is already open as the backlog (so installing it does not review months of old work).
-From then on new items are reviewed automatically. "Queue everything" is the deliberate way to review the
+From then on new items are reviewed automatically if automatic intake is enabled. "Queue everything" is the deliberate way to review the
 backlog, while selecting items and pressing "Queue selected" queues only those; turn off automatic intake in Settings to pause automatic reviews without stopping explicit requests.
 
 ## For agents
@@ -195,9 +224,9 @@ on `paul.sdlc.pipeline`; Read sees `snapshot`, Write can call them.
 
 ## Develop
 
+Run `npm ci` at the repository root, then from this plugin folder:
+
 ```sh
-npm install --ignore-scripts
-npm run format
 npm run check
 npm test
 npm run test:page

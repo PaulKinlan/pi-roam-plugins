@@ -4,6 +4,37 @@ A widget that lists the GitHub issues and pull requests across your projects tha
 items, changes requested on your pull requests, and failing checks on them. No configuration: it reads GitHub as the
 account `gh` is signed in with on This device.
 
+## Install this plugin only
+
+[Download github-inbox.zip](https://github.com/PaulKinlan/pi-roam-plugins/releases/latest/download/github-inbox.zip) and extract it to a permanent location on the Pi Roam machine. From the directory containing `github-inbox/`, run:
+
+```sh
+pi-roam plugin install "$PWD/github-inbox"
+```
+
+Requires Pi Roam 1.12 and Node.js 26.15.1 or newer. No `npm install` or other plugin from this repository is needed. You can also use the same commands from the repository root. Review the source before installing. [Updates and removal](https://github.com/PaulKinlan/pi-roam-plugins#update-or-remove-one-plugin).
+
+## Try it
+
+On the machine running Pi, run `gh auth status` and confirm the right GitHub account is active. If necessary, run `gh auth login` there. Don't paste a token into chat.
+
+> Create a GitHub inbox called My reviews. Refresh it and show me pull requests waiting for my review. Don't start any sessions.
+
+![GitHub inbox with review and assignment filters and two example items](screenshots/inbox.png)
+
+In Code Mode the agent can create and refresh the inbox with:
+
+```js
+const { inbox } = await tools.paul__github_inbox__inbox__make({ name: 'My reviews' });
+return await tools.paul__github_inbox__inbox__refresh({ inbox });
+```
+
+## Triage without surprises
+
+Use the **Review requested** filter to narrow the list. Select an item link to read it on GitHub. **Start work** creates a chat; it isn't a preview. Check the selected clone before asking the agent to change files.
+
+Reuse the same inbox for later refreshes. An empty filter is not an authentication check: look for a refresh error and compare with the same query on GitHub. Everyone with read access to this inbox can see its saved items, which may include private repository titles. Use a private workspace if necessary.
+
 ## What it adds
 
 - **GitHub inbox** (kind `paul.github-inbox.inbox`): one snapshot of the searches below, with a view that lists the
@@ -36,9 +67,9 @@ repository has no local clone here). The agents' tools `paul__github_inbox__inbo
 
 ## Develop
 
+Run `npm ci` at the repository root, then from this plugin folder:
+
 ```sh
-npm install --ignore-scripts
-npm run format
 npm run check
 npm test
 npm run test:page

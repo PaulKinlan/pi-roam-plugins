@@ -2,6 +2,28 @@
 
 Type either command as the first text of a new message in an idle Pi Roam session. Type `/` at the start of the message to find both commands under **Goal loops**. Selecting one inserts its name followed by a space. A template with the same name can rewrite the message before it arrives.
 
+![The chat slash picker with autoresearch and goal under Goal loops](screenshots/commands.png)
+
+## Install this plugin only
+
+[Download goal-loops.zip](https://github.com/PaulKinlan/pi-roam-plugins/releases/latest/download/goal-loops.zip) and extract it to a permanent location on the Pi Roam machine. From the directory containing `goal-loops/`, run:
+
+```sh
+pi-roam plugin install "$PWD/goal-loops"
+```
+
+Requires Pi Roam 1.12 and Node.js 26.15.1 or newer. No `npm install` or other plugin from this repository is needed. You can also use the same commands from the repository root. Review the source before installing. [Updates and removal](https://github.com/PaulKinlan/pi-roam-plugins#update-or-remove-one-plugin).
+
+## Choose the stopping condition
+
+| You want | Start a new chat message with |
+| --- | --- |
+| A specific outcome | `/goal --rounds 4 Document the CLI flags and check each example against --help.` |
+| A passing command | `/goal --check "npm test" Fix the parser tests without weakening assertions.` |
+| The best score in a budget | `/autoresearch --rounds 5 Maximize requests per second. Keep the response tests green.` |
+
+Use one loop at a time. Put options **before** the task. Only run checks you would run yourself. For noisy benchmarks, choose a stable input, measure several runs per candidate, report the median and set `--delta` above normal variation.
+
 ## `/goal`
 
 ```text
@@ -36,4 +58,4 @@ The worker uses `beforeRequest` and `onYield`. It reads the current run's durabl
 
 ## Development
 
-Run `npm test` and `npm run check` from the plugin folder. The harness test uses a scripted model; the scoring tests use synthetic tool records.
+Run `npm ci` at the repository root, then `npm test` and `npm run check` from the plugin folder. The harness test uses a scripted model; the scoring tests use synthetic tool records.

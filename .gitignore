@@ -11,3 +11,26 @@ node_modules/
 *.tsbuildinfo
 coverage/
 .DS_Store
+
+# Local credentials, Pi state and scratch output
+.npmrc
+.netrc
+.envrc
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+id_rsa*
+id_ed25519*
+credentials.json
+credentials-*.json
+secrets.*
+*.secret
+*.token
+*.local
+.pi/
+.pi-roam/
+*.har
+*.trace
+__pycache__/
+release-zips/

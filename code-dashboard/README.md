@@ -1,8 +1,36 @@
 # Code dashboard
 
 One dashboard for `~/Code` and GitHub: what needs you on GitHub, what to do next, and every project in `~/Code` with
-its git and GitHub state and an LLM review with the next step. It replaces the separate GitHub inbox plugin (its
-searches are part of this scan now). It has a tile on Home and opens as an app of its own.
+its git and GitHub state and an LLM review with the next step. It includes the GitHub inbox searches, so you can use it without installing the separate inbox plugin. It has a tile on Home and opens as an app of its own.
+
+## Install this plugin only
+
+[Download code-dashboard.zip](https://github.com/PaulKinlan/pi-roam-plugins/releases/latest/download/code-dashboard.zip) and extract it to a permanent location on the Pi Roam machine. From the directory containing `code-dashboard/`, run:
+
+```sh
+pi-roam plugin install "$PWD/code-dashboard"
+```
+
+Requires Pi Roam 1.12 and Node.js 26.15.1 or newer. No `npm install` or other plugin from this repository is needed. You can also use the same commands from the repository root. Review the source before installing. [Updates and removal](https://github.com/PaulKinlan/pi-roam-plugins#update-or-remove-one-plugin).
+
+## Try one project
+
+**Prerequisite:** this board depends on an external scanner. The repository does **not** include `~/.local/share/code-dashboard/scan.sh` or its `reviews.mjs`. Check that the script exists and is trusted, `gh auth status` shows the intended account, and `~/Code` contains the repositories you want to scan. For GitHub-only triage without this scanner, install [GitHub inbox](https://github.com/PaulKinlan/pi-roam-plugins/tree/main/github-inbox/) instead.
+
+> Create a Code dashboard board called Repositories. Scan it once and show me which projects have failing CI. Don't start any work.
+
+![Expanded project showing local changes, CI status, a pull request, and Start and Dismiss actions](screenshots/project.png)
+
+The equivalent agent Code Mode calls are:
+
+```js
+const { board } = await tools.paul__code_dashboard__board__make({ name: 'Repositories' });
+return await tools.paul__code_dashboard__board__refresh({ board });
+```
+
+Reuse the board ID on subsequent refreshes. To investigate a failure, select **CI red**, expand a project and check the folder and first message in the Start preview. Cancel if the path isn't the clone you expect. Dismissing a recommendation doesn't change the repository.
+
+**Troubleshooting:** the scanner has five minutes to produce `code-dash/widget-data.json` under the server's temporary directory. If a scan fails, check the script and GitHub authentication before trusting the previous snapshot. Board readers can see repository names and local file paths; choose a suitable workspace.
 
 ## What it adds
 
@@ -73,9 +101,9 @@ agents' tools `paul__code_dashboard__board__make` and `paul__code_dashboard__boa
 
 ## Develop
 
+Run `npm ci` at the repository root, then from this plugin folder:
+
 ```sh
-npm install --ignore-scripts
-npm run format
 npm run check
 npm test
 npm run test:page

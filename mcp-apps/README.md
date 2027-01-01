@@ -2,6 +2,33 @@
 
 Show an approved interactive application in a Pi Roam conversation. Ask “Show the MCP budget allocator” or “Show the interactive server clock”. Budget and benchmark data are simulated, not personal finances. Get Server Time asks the server again. Reload app returns to the saved initial result, not a new tool invocation.
 
+## Install this plugin only
+
+[Download mcp-apps.zip](https://github.com/PaulKinlan/pi-roam-plugins/releases/latest/download/mcp-apps.zip) and extract it to a permanent location on the Pi Roam machine. From the directory containing `mcp-apps/`, run:
+
+```sh
+npm ci --prefix mcp-apps --workspaces=false --ignore-scripts --omit=dev --legacy-peer-deps
+pi-roam plugin install "$PWD/mcp-apps"
+```
+
+Requires Pi Roam 1.12 and Node.js 26.15.1 or newer. The first command installs the approved servers locally using the included lockfile. It does not run package scripts. The browser bridge is prebuilt. You can also use the same commands from the repository root. Review the source before installing. [Updates and removal](https://github.com/PaulKinlan/pi-roam-plugins#update-or-remove-one-plugin).
+
+## Try the clock
+
+> Show the interactive MCP server clock here in chat. Don't send any follow-up messages.
+
+![Server time app with Get Server Time inside the frame and Reload app and Expand controls above it](screenshots/clock.png)
+
+Select **Get Server Time** to fetch a fresh value. **Expand** gives the frame more room. Use **Reload app** to reset its local controls. A message prepared by the app is only a preview until you choose to send it.
+
+For the other demo, ask **“Show the simulated budget allocator inline.”** In Code Mode, the agent runs:
+
+```js
+return await tools.paul__mcp_apps__app__show({ app: 'budget' });
+```
+
+If the clock doesn't load, check that `node_modules/@modelcontextprotocol/server-basic-vanillajs/dist/index.js` exists **inside this plugin folder** and `viewer/bridge.js` is present. A workspace-only dependency install may put the server in the wrong directory. Reinstall local dependencies as described above. For an unavailable saved app, verify that the reader still has access.
+
 ## How to use
 
 Call `paul__mcp_apps__app__show({app:'budget'})` or `paul__mcp_apps__app__show({app:'clock'})` in Code Mode. Returns `{id,text}`. The same saved result opens in a larger view via Open app. An uninstalled plugin cannot render its card; reinstall it to read the saved things. Moving a thing out of the session may leave its inline link unavailable. The app itself can be opened in its new place.
@@ -25,10 +52,9 @@ The server advertises `io.modelcontextprotocol/ui`, reads the modern or legacy r
 
 ## Build and tests
 
-In this checkout the parent `pi-plugins/node_modules` supplies Pi Roam 1.12, TS, Biome and esbuild. Keep the server packages local to this folder. With the parent dependencies installed, run here:
+From a repository checkout, run `npm ci` at the root, then the local MCP dependency command under **Install this plugin only**. From `mcp-apps/` run:
 
 ```sh
-npm ci --ignore-scripts --omit=dev --legacy-peer-deps
 npm run build
 npm run check
 npm test
