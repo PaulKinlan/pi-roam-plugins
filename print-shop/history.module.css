@@ -1,0 +1,31 @@
+.summary,
+.issues {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+	align-items: center;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-primary);
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: anywhere;
+}
+.issues button {
+	max-inline-size: 100%;
+	white-space: normal;
+}
+.search,
+.caption {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	min-inline-size: 0;
+}
+.search {
+	inline-size: min(100%, 20rem);
+}
+.caption {
+	flex: 1 1 16rem;
+	font: var(--semantic-typography-ui-secondary);
+}
+.entry {
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}

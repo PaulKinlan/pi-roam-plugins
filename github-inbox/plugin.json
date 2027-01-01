@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "paul.github-inbox",
+	"version": "0.1.0",
+	"title": "GitHub inbox",
+	"description": "A widget listing the GitHub issues and pull requests across your projects that need your attention: review requests, assigned items, changes requested and failing checks.",
+	"icon": "inbox"
+}

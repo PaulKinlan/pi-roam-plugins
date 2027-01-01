@@ -1,0 +1,50 @@
+.form:not([hidden]),
+.field {
+	display: grid;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.form small {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+.form fieldset {
+	border: 0;
+	padding: 0;
+	margin: 0;
+	min-inline-size: 0;
+}
+.form legend {
+	padding: 0;
+}
+.field label,
+.form legend {
+	font-weight: 600;
+}
+.entry {
+	box-sizing: border-box;
+	min-width: 0;
+	width: 100%;
+	color: inherit;
+	background: transparent;
+	font: inherit;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	padding: 0.5rem;
+}
+.choice,
+.actions {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+.choice label {
+	padding-block: 0.375rem;
+	flex: 1;
+	cursor: pointer;
+}
+.actions {
+	justify-content: flex-end;
+	flex-wrap: wrap;
+}

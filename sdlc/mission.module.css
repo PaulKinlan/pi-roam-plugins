@@ -1,0 +1,83 @@
+.panel,
+.stack {
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	user-select: text;
+}
+.panel summary {
+	cursor: pointer;
+	font-weight: 600;
+	padding-block: var(--semantic-dimension-space-padding-small);
+}
+.stack,
+.record,
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+}
+.stack {
+	padding-block: var(--semantic-dimension-space-padding-small);
+}
+.stack p,
+.stack h4 {
+	margin: 0;
+	white-space: pre-wrap;
+}
+.record {
+	margin: 0;
+	border: 0;
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+	padding: var(--semantic-dimension-space-padding-small) 0;
+}
+.line {
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-small);
+	flex-wrap: wrap;
+	align-items: center;
+}
+.field {
+	gap: var(--semantic-dimension-space-gap-xx-small);
+}
+.line > .field {
+	flex: 1 1 10rem;
+}
+.field :is(input, textarea, select) {
+	box-sizing: border-box;
+	inline-size: 100%;
+	min-inline-size: 0;
+	font: inherit;
+	color: inherit;
+	background: var(--semantic-color-background-surface);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	padding: var(--semantic-dimension-space-padding-x-small);
+}
+.field :focus-visible,
+.panel summary:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+}
+.warning {
+	color: var(--semantic-color-text-negative);
+}
+.tasks {
+	margin: 0;
+	padding: 0;
+}
+.title {
+	flex: 1 1 15rem;
+	min-inline-size: 0;
+}
+.meta {
+	color: var(--semantic-color-text-secondary);
+	font-variant-numeric: tabular-nums;
+}
+.waiting {
+	color: var(--semantic-color-text-warning);
+}
+.accepted {
+	color: var(--semantic-color-text-positive);
+}

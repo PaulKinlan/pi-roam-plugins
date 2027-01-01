@@ -1,0 +1,7 @@
+{
+	"name": "paul.loops",
+	"version": "0.1.0",
+	"title": "Goal loops",
+	"description": "Keep working toward verified goals with /goal and benchmark improvements with /autoresearch.",
+	"requires": ["pi.harness", "pi.transcript", "pi.mentions"]
+}

@@ -1,0 +1,132 @@
+.lab,
+.lab form,
+.lab label,
+.results {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 10px;
+	min-inline-size: 0;
+}
+.lab {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-primary);
+	overflow-wrap: anywhere;
+	container-type: inline-size;
+}
+.lab h2,
+.lab h3,
+.lab p,
+.lab ul {
+	margin: 0;
+}
+.lab h2 {
+	font: var(--semantic-typography-ui-primary);
+	font-weight: 600;
+}
+.lab h3 {
+	font: inherit;
+	font-weight: 600;
+}
+.lab ul {
+	padding-inline-start: 18px;
+}
+.lab p,
+.lab small {
+	display: block;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	line-height: 1.45;
+}
+.lab label {
+	gap: 4px;
+}
+.lab :is(button, input, select) {
+	box-sizing: border-box;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	font: inherit;
+	color: inherit;
+	padding: 6px 9px;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: 8px;
+	background: var(--semantic-color-background-surface);
+}
+.lab button,
+.lab summary {
+	cursor: pointer;
+}
+.lab button:hover:not(:disabled) {
+	background: var(--semantic-color-background-fill-secondary-hover);
+}
+.lab button:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+.lab button.primary {
+	background: #275cc0;
+	color: white;
+	border-color: transparent;
+}
+.lab button.primary:hover:not(:disabled) {
+	background: #214ea4;
+}
+.row,
+.actions,
+.spool {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 7px;
+}
+.row,
+.spool {
+	justify-content: space-between;
+}
+.spool,
+.results,
+.lab form {
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+	padding-block-start: 10px;
+}
+.spool > span {
+	min-inline-size: 0;
+	flex: 1;
+}
+.comparison {
+	overflow: auto;
+}
+.comparison table {
+	border-collapse: collapse;
+	inline-size: 100%;
+	font: var(--semantic-typography-ui-tertiary);
+	font-variant-numeric: tabular-nums;
+}
+.comparison caption {
+	text-align: start;
+	padding-block-end: 6px;
+}
+.comparison td,
+.comparison th {
+	padding: 4px;
+	text-align: end;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+.comparison th:first-child {
+	text-align: start;
+}
+.comparison tr[data-chosen="true"] {
+	background: var(--semantic-color-background-fill-secondary);
+}
+.comparison button[aria-pressed="true"] {
+	font-weight: 650;
+}
+@container (width < 21rem) {
+	.comparison td,
+	.comparison th {
+		padding: 3px 1px;
+	}
+	.comparison button {
+		font: inherit;
+		padding: 5px;
+	}
+}

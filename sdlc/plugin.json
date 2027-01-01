@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "paul.sdlc",
+	"version": "0.1.0",
+	"title": "SDLC",
+	"description": "An organization's software development pipeline: watches incoming issues and pull requests, runs multi-reviewer agent reviews (security, performance, accessibility, UI/UX and more), triages issues for fit, and starts work on them in one press."
+}

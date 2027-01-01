@@ -1,0 +1,23 @@
+{
+	"name": "@paul/interactive-cards",
+	"version": "0.1.0",
+	"description": "Source helpers for live Pi Roam transcript results.",
+	"license": "MIT",
+	"type": "module",
+	"exports": {
+		"./contract": "./card-contract.ts",
+		"./web": "./card-web.tsx"
+	},
+	"files": [
+		"card-contract.ts",
+		"card-web.tsx"
+	],
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	},
+	"scripts": {
+		"vendor": "node vendor.mjs",
+		"check": "tsc -p . && biome check --error-on-warnings . && node vendor.mjs --check",
+		"test": "node --test test/*.test.ts"
+	}
+}

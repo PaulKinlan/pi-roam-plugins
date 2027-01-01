@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "paul.inline-widgets",
+	"version": "0.1.0",
+	"title": "Inline widgets",
+	"description": "Show a saved HTML widget version directly in the conversation using Pi Roam’s sandboxed widget view.",
+	"icon": "code",
+	"requires": ["pi.html-widgets", "pi.transcript", "pi.harness"]
+}

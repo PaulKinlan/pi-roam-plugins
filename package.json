@@ -1,0 +1,27 @@
+{
+	"name": "pi-plugins",
+	"private": true,
+	"workspaces": [
+		"agent-input",
+		"code-dashboard",
+		"github-inbox",
+		"goal-loops",
+		"inline-widgets",
+		"interactive-cards",
+		"mcp-apps",
+		"print-shop",
+		"sdlc"
+	],
+	"chord": {
+		"plugins": [
+			"agent-input",
+			"code-dashboard",
+			"github-inbox",
+			"goal-loops",
+			"inline-widgets",
+			"mcp-apps",
+			"print-shop",
+			"sdlc"
+		]
+	}
+}

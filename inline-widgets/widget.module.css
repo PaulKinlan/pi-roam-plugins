@@ -1,0 +1,13 @@
+.host {
+	inline-size: 100%;
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+	block-size: clamp(16rem, 60dvh, 36rem);
+	gap: var(--semantic-dimension-space-gap-small);
+}
+.open {
+	align-self: flex-start;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-primary);
+}

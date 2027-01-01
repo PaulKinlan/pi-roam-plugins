@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "paul.print-shop",
+	"version": "0.3.0",
+	"title": "Print shop",
+	"description": "A full 3D printing shop for the Bambu Lab H2C and other printers: a dashboard with each printer's live status, a library of every model, image and script in the modelling workspace (models open in 3D), ideas, projects you can scan, build, verify, edit and ask an agent to change, and a print queue.",
+	"icon": "shapes"
+}

@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "paul.code-dashboard",
+	"version": "0.1.0",
+	"title": "Code dashboard",
+	"description": "One dashboard for ~/Code and GitHub: every project with its git and GitHub state and an LLM review and next step, what needs you on GitHub (review requested, assigned, changes requested, checks failing), and what to do next \u2014 with Start to open a chat that does a thing and Dismiss to drop it.",
+	"icon": "code"
+}

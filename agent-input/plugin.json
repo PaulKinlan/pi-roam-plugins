@@ -1,0 +1,7 @@
+{
+	"name": "paul.agent-input",
+	"title": "Agent input",
+	"description": "Ask participants for structured answers in chat or the Inbox and resume the waiting agent.",
+	"version": "0.1.0",
+	"requires": ["pi.harness"]
+}
