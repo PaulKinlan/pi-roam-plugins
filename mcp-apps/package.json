@@ -1,6 +1,6 @@
 {
 	"name": "paul-mcp-apps",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Show interactive results from approved MCP Apps servers in chat.",
 	"keywords": [
 		"pi-roam-plugin"
@@ -37,5 +37,11 @@
 		"@modelcontextprotocol/ext-apps": "2.2.0",
 		"@modelcontextprotocol/server-basic-vanillajs": "2.2.0",
 		"@modelcontextprotocol/server-budget-allocator": "2.2.0"
+	},
+	"overrides": {
+		"ws@8.23.2": "8.23.4",
+		"@modelcontextprotocol/express@2.0.0": "2.0.3",
+		"@modelcontextprotocol/node@2.0.0": "2.1.3",
+		"@modelcontextprotocol/server@2.3.1": "2.6.0"
 	}
 }

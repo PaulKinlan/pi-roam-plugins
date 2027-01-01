@@ -19,7 +19,7 @@ export async function invoke(root: string, id: string, raw: string, followUp?: s
 	if (running >= 4) throw new Error("App busy");
 	const client = new McpClient({
 		name: "pi-roam-apps",
-		version: "0.1.0",
+		version: "0.1.1",
 		requestTimeoutMs: 10000,
 		capabilities: { extensions: { "io.modelcontextprotocol/ui": { mimeTypes: [MIME] } } },
 	});

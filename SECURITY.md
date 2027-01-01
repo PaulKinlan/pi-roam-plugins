@@ -18,3 +18,14 @@ The hooks require Bash 4+, Git and Gitleaks. The commit hook checks staged names
 - Stage specific files. Inspect `git diff --cached --stat` and `git diff --cached` locally. Check lockfiles for private URLs and generated code for embedded data. Inspect images visually, including the edges, and strip metadata. The scanner cannot reliably spot private information or text in images.
 - Don't upload archives from the working directory. Use the package script on a clean commit. Review each ZIP and verify checksums before sharing.
 - If a secret is found, stop. Remove it from the staged files and any affected commits. If it may have left the machine, revoke or rotate it immediately, notify the maintainer privately and coordinate cleanup of history and releases. A later deletion alone doesn't remove it from Git.
+
+## Dependency checks
+
+`bash scripts/package-plugins.sh` audits the workspace and each standalone plugin lockfile with npm before building a release. Moderate or higher findings and registry failures block packaging. To repeat the checks for the current two lockfiles:
+
+```sh
+npm audit
+npm audit --prefix mcp-apps --workspaces=false
+```
+
+npm uses only the install root's `overrides`. Keep fixes in both manifests until upstream pins are safe. Check fresh installs and the MCP clock and budget demos before removing an override. A clean audit covers known advisories for those dependency trees, not a separately installed Pi Roam server.

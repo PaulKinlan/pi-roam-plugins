@@ -13,6 +13,8 @@ pi-roam plugin install "$PWD/mcp-apps"
 
 Requires Pi Roam 1.12 and Node.js 26.15.1 or newer. The first command installs the approved servers locally using the included lockfile. It does not run package scripts. The browser bridge is prebuilt. You can also use the same commands from the repository root. Review the source before installing. [Updates and removal](https://github.com/PaulKinlan/pi-roam-plugins#update-or-remove-one-plugin).
 
+Upgrading an existing installation? See [the 0.1.1 upgrade steps](CHANGELOG.md) if Pi reports **needs install** after Apply.
+
 ## Try the clock
 
 > Show the interactive MCP server clock here in chat. Don't send any follow-up messages.
