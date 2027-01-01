@@ -19,7 +19,8 @@ check_paths() {
 case "${1:-}" in
   staged)
     git diff --cached --name-only --diff-filter=ACMRT -z | check_paths
-    "$scanner" git --pre-commit --staged --redact --no-banner . ;;
+    "$scanner" git --pre-commit --staged --redact --no-banner .
+    node scripts/check-catalog.mjs ;;
   history)
     refs=(--all)
     if [[ ${2:-} == push ]]; then

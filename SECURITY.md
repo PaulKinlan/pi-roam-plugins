@@ -1,6 +1,6 @@
 # Before sharing a plugin
 
-Use synthetic fixtures for docs and tests. Never include real tokens, session exports, device codes, printer identifiers, private repository data, environment files, private keys or personal configuration. Keep secrets in the operator's environment or credential store. Never paste a secret into an issue or a scanner exception.
+This repository is public. Use synthetic fixtures for docs and tests. Never include real tokens, session exports, device codes, printer identifiers, private repository data, environment files, private keys or personal configuration. Keep secrets in the operator's environment or credential store. Never paste a secret into an issue or a scanner exception.
 
 ## Enable local checks for each clone
 
@@ -11,7 +11,7 @@ git config --local core.hooksPath .githooks
 bash scripts/guard.sh history
 ```
 
-The hooks require Bash 4+, Git and Gitleaks. The commit hook checks staged names and scans the index. The push hook checks history across local refs. The packager scans history and the extracted ZIP contents. Missing scanners and findings stop these operations. These are local guards, not server enforcement. A new clone doesn't inherit Git configuration.
+The hooks require Bash 4+, Git and Gitleaks. The commit hook checks staged names and scans the index. It also checks that top-level plugin manifests in the index have workspace entries, a README and a listing in the root README. The push hook checks history across local refs. The packager scans history and the extracted ZIP contents. Missing scanners and findings stop these operations. These are local guards, not server enforcement. A new clone doesn't inherit Git configuration.
 
 ## Manual review
 

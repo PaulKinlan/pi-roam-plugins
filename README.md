@@ -1,6 +1,6 @@
 # Pi Roam plugins
 
-Choose a plugin below. Each ZIP contains **one plugin**, its source, screenshots and setup instructions. You do not need the whole collection. While this repository is private, sign in to GitHub with an account that has access.
+Choose a plugin below. Each ZIP contains **one plugin**, its source, screenshots and setup instructions. You do not need the whole collection. Anyone can download a ZIP without a GitHub account.
 
 | Plugin | What it does | Download |
 | --- | --- | --- |
@@ -28,11 +28,11 @@ Use Pi Roam 1.12 with Node.js 26.15.1 or newer on the Pi machine. Plugins can ac
 
 ![Goal loops in the Pi Roam chat composer](goal-loops/screenshots/commands.png)
 
-### Example: download only Goal loops using GitHub CLI
+### Example: download only Goal loops from a terminal
 
 ```sh
 mkdir -p ~/Code/pi-plugins && cd ~/Code/pi-plugins
-gh release download --repo PaulKinlan/pi-roam-plugins --pattern goal-loops.zip
+curl -fLO https://github.com/PaulKinlan/pi-roam-plugins/releases/latest/download/goal-loops.zip
 unzip goal-loops.zip
 pi-roam plugin install "$PWD/goal-loops"
 ```
@@ -49,7 +49,7 @@ Other plugins don't need an npm install to run. Some need external services: Git
 ## Install from a checkout
 
 ```sh
-gh repo clone PaulKinlan/pi-roam-plugins
+git clone https://github.com/PaulKinlan/pi-roam-plugins.git
 cd pi-roam-plugins
 pi-roam plugin install "$PWD/agent-input"
 ```
